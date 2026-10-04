@@ -192,7 +192,7 @@ May,42736,48380,0,0,0,18,3
 Jun,51408,47936,0,0,0,20,9
 Jul,49492,54688,0,0,0,2,1
 Aug,61692,43440,0,0,0,1,0
-Sep,47976,65636,0,0,0,10,13
+Sep,47976,65636,0,0,0,11,14
 Oct,0,0,0,0,0,0,0
 Nov,0,0,0,0,0,0,0
 Dec,0,0,0,0,0,0,0
@@ -604,8 +604,8 @@ const REPORT_DATA_2026 = {
             total: { train: 789, ind: 248 }
         },
         // تقسيم Drills و Campaigns إلى كائنات
-        drills: { sewedy: 13, sc: 0, total: 13 },
-        campaigns: { sewedy: 10, sc: 0, total: 10 },
+        drills: { sewedy: 14, sc: 0, total: 14 },
+        campaigns: { sewedy: 11, sc: 0, total: 11 },
         incidents: [
             { entity: "Sewedy", fat: 0, lti: 0, mtc: 1, first: 1, env: 0, prop: 0, near: 0 },
             { entity: "SC", fat: 0, lti: 0, mtc: 0, first: 0, env: 0, prop: 0, near: 0 },
@@ -920,13 +920,15 @@ function renderMonthlyReport(month) {
 }
 
 // 3. دالة تحديث الداشبورد
+// 3. دالة تحديث الداشبورد
 function updateDashboard(selectedMonth) {
-    let totalSavedPapers = 0; // متغير الورق
-    const hoursLabel = d3.select("#hours-label"); // لتغيير النص تحت ساعات الأمان
+    let totalSavedPapers = 0;
+    const hoursLabel = d3.select("#hours-label");
     const currentYear = d3.select("#year-filter").property("value");
 
     let permitsData = [], partiesData = [], shiftsData = [], delaysData = [];
-    let kpiValues = { hours: 0, employees: 0, ptw: 0, observations: 0, lti: 0, mtc: 0, propDamage: 0, trainings: 0, inductions: 0, campaigns: 0, drills: 0 };
+    // 👇 تم إضافة tours و walks هنا
+    let kpiValues = { hours: 0, employees: 0, ptw: 0, observations: 0, lti: 0, mtc: 0, propDamage: 0, trainings: 0, inductions: 0, campaigns: 0, drills: 0, tours: 0, walks: 0 };
 
     if (selectedMonth === 'Cumulative') {
         permitsData = aggregateGenericData(CURRENT_DATA.permits);
@@ -954,17 +956,24 @@ function updateDashboard(selectedMonth) {
 
             if (+train["Emp Manpower"] > 0) kpiValues.employees = +train["Emp Manpower"];
 
-            // قراءة الورق التراكمي حسب السنة المحددة
             if (currentYear === '2026') {
                 const repData = REPORT_DATA_2026[m] || {};
                 totalSavedPapers += (repData.savedPapers || 0);
+                // 👇 تجميع Tours و Walks من التقرير
+                (repData.inspections || []).forEach(row => {
+                    kpiValues.tours += (row.tour || 0);
+                    kpiValues.walks += (row.walk || 0);
+                });
             } else if (currentYear === '2025') {
                 const repData = (typeof REPORT_DATA_2025 !== 'undefined' ? REPORT_DATA_2025[m] : {}) || {};
                 totalSavedPapers += (repData.savedPapers || 0);
+                (repData.inspections || []).forEach(row => {
+                    kpiValues.tours += (row.tour || 0);
+                    kpiValues.walks += (row.walk || 0);
+                });
             }
         });
 
-        // تحديث قسم ساعات الأمان التراكمية
         hoursLabel.text("TOTAL YTD (WITHOUT LTI)");
         animateValue("kpi-total-hours", kpiValues.hours);
 
@@ -991,30 +1000,35 @@ function updateDashboard(selectedMonth) {
         kpiValues.campaigns = manp.Campaigns;
         kpiValues.drills = manp.Drills;
 
-        // قراءة الورق للشهر المحدد حسب السنة
         if (currentYear === '2026') {
             const repData = REPORT_DATA_2026[selectedMonth] || {};
             totalSavedPapers = repData.savedPapers || 0;
+            // 👇 جلب Tours و Walks من التقرير
+            (repData.inspections || []).forEach(row => {
+                kpiValues.tours += (row.tour || 0);
+                kpiValues.walks += (row.walk || 0);
+            });
         } else if (currentYear === '2025') {
             const repData = (typeof REPORT_DATA_2025 !== 'undefined' ? REPORT_DATA_2025[selectedMonth] : {}) || {};
             totalSavedPapers = repData.savedPapers || 0;
+            (repData.inspections || []).forEach(row => {
+                kpiValues.tours += (row.tour || 0);
+                kpiValues.walks += (row.walk || 0);
+            });
         }
 
-        // معالجة الشهر الافتراضي (رقم الساعات الكلي الثابت)
-        if (selectedMonth === 'Sep' && currentYear === '2026') {
+        if (selectedMonth === 'Feb' && currentYear === '2026') {
             hoursLabel.text("OVERALL SAFE HOURS");
-            animateValue("kpi-total-hours", 4993173); // الرقم الثابت للواجهة الافتراضية
+            animateValue("kpi-total-hours", 4326849); // الرقم الثابت للواجهة
 
-            // حساب الورق التراكمي للشهر الافتراضي
             totalSavedPapers = 0;
             ALL_MONTHS.forEach(m => {
                 const rData = REPORT_DATA_2026[m] || {};
                 totalSavedPapers += (rData.savedPapers || 0);
             });
         } else {
-            // معالجة الشهور الفردية العادية
             hoursLabel.text("MONTHLY SAFE HOURS");
-            animateValue("kpi-total-hours", kpiValues.hours); // عرض ساعات الشهر فقط
+            animateValue("kpi-total-hours", kpiValues.hours);
         }
     }
 
@@ -1055,9 +1069,6 @@ function updateDashboard(selectedMonth) {
     drawObservationsTrendChart(trendData);
     drawCumulativeRadialChart(radialValue, totalYearPermits);
 
-    // ======================================
-    // حساب الأشجار وتشغيل عداد البيئة المدمج
-    // ======================================
     const papersPerTree = 8333;
     const totalSavedTrees = totalSavedPapers > 0 ? (totalSavedPapers / papersPerTree).toFixed(1) : 0;
 
@@ -1180,11 +1191,12 @@ function renderKPIGrid(values) {
         <style>
             .kpis-grid-colorful {
                 display: grid;
-                grid-template-columns: repeat(5, 1fr);
+                /* 👇 تم تغييرها لـ 6 كروت عشان يبقوا صفين متناسقين (12 كارت) */
+                grid-template-columns: repeat(6, 1fr) !important;
                 gap: 15px; 
                 margin-bottom: 25px;
                 align-items: stretch; 
-                width: 100% !important; /* إجبار الحاوية على العرض الكامل */
+                width: 100% !important; 
             }
             .kpi-card-colorful {
                 background: #ffffff;
@@ -1200,7 +1212,7 @@ function renderKPIGrid(values) {
                 cursor: pointer;
                 position: relative;
                 overflow: hidden;
-                width: 100% !important; /* إجبار الكارت يملى المساحة المتاحة ليه */
+                width: 100% !important; 
                 height: 100%;
                 box-sizing: border-box !important;
             }
@@ -1241,7 +1253,7 @@ function renderKPIGrid(values) {
                 height: 22px;
             }
             .kpi-title-colorful {
-                font-size: 0.7rem; 
+                font-size: 0.65rem; /* تم تصغير الخط قليلاً ليناسب المساحة */
                 font-weight: 800;
                 color: #747d8c;
                 text-transform: uppercase;
@@ -1254,28 +1266,29 @@ function renderKPIGrid(values) {
                 width: 100%;
             }
             .kpi-value-colorful {
-                font-size: 1.6rem; 
+                font-size: 1.5rem; 
                 font-weight: 900;
                 color: #2f3542; 
                 line-height: 1;
                 margin-top: auto; 
             }
 
+            /* تجاوب الشاشات */
+            @media (max-width: 1200px) { .kpis-grid-colorful { grid-template-columns: repeat(4, 1fr) !important; } }
             @media (max-width: 1024px) { .kpis-grid-colorful { grid-template-columns: repeat(4, 1fr) !important; } }
             @media (max-width: 768px) { .kpis-grid-colorful { grid-template-columns: repeat(3, 1fr) !important; } }
 
-            /* --- قوة إجبارية للموبايل --- */
             @media (max-width: 480px) { 
                 .kpis-grid-colorful { 
                     display: grid !important;
-                    grid-template-columns: 1fr 1fr !important; /* إجبار التقسيم لنصفين متساويين بالظبط */
+                    grid-template-columns: 1fr 1fr !important; 
                     gap: 12px !important;
                     width: 100% !important;
                     margin: 0 !important;
                     padding: 0 !important;
                 }
                 .kpi-card-colorful {
-                    max-width: 100% !important; /* منع أي كود من تحجيم الكارت */
+                    max-width: 100% !important; 
                     min-width: 0 !important;
                     padding: 12px 5px !important;
                 }
@@ -1288,11 +1301,11 @@ function renderKPIGrid(values) {
                     height: 18px !important;
                 }
                 .kpi-title-colorful {
-                    font-size: 0.65rem !important; 
+                    font-size: 0.60rem !important; 
                     min-height: 24px !important;
                 }
                 .kpi-value-colorful {
-                    font-size: 1.4rem !important; 
+                    font-size: 1.3rem !important; 
                 }
             }
         </style>
@@ -1313,7 +1326,10 @@ function renderKPIGrid(values) {
         { label: "Campaigns", value: values.campaigns, c1: "#55efc4", c2: "#00b894", icon: getIcon('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>') },
         { label: "Drills", value: values.drills, c1: "#81ecec", c2: "#00cec9", icon: getIcon('<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle>') },
         { label: "Trainings", value: values.trainings, c1: "#fab1a0", c2: "#e66767", icon: getIcon('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>') },
-        { label: "Inductions", value: values.inductions, c1: "#b8e994", c2: "#27ae60", icon: getIcon('<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline>') }
+        { label: "Inductions", value: values.inductions, c1: "#b8e994", c2: "#27ae60", icon: getIcon('<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline>') },
+        // 👇 المؤشرات الجديدة اللي اتضافت هنا (لون أيقونة خريطة ولون أيقونة فحص)
+        { label: "Site Tours", value: values.tours, c1: "#ff9ff3", c2: "#f368e0", icon: getIcon('<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line>') },
+        { label: "Walk Downs", value: values.walks, c1: "#48dbfb", c2: "#0abde3", icon: getIcon('<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><polyline points="9 14 11 16 15 12"></polyline>') }
     ];
 
     kpiList.forEach(kpi => {
