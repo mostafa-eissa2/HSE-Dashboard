@@ -1017,9 +1017,9 @@ function updateDashboard(selectedMonth) {
             });
         }
 
-        if (selectedMonth === 'Feb' && currentYear === '2026') {
+        if (selectedMonth === 'Sep' && currentYear === '2026') {
             hoursLabel.text("OVERALL SAFE HOURS");
-            animateValue("kpi-total-hours", 4326849); // الرقم الثابت للواجهة
+            animateValue("kpi-total-hours", 4993173); // الرقم الثابت للواجهة
 
             totalSavedPapers = 0;
             ALL_MONTHS.forEach(m => {
