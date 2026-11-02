@@ -119,53 +119,53 @@ Dec,337
 const DATA_2026 = {
     permits: `
 المشروع,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec
-التحكم الاقليمي,55,16,16,18,8,1,8,19,30,0,0,0
-الحي الحكومي,2,1,0,2,0,2,0,20,19,0,0,0
-الحي الدبلوماسي,110,93,22,18,22,66,199,239,226,0,0,0
-العلمين,73,50,11,15,7,11,9,10,7,0,0,0
-الفردوس,11,11,4,25,5,30,12,106,33,0,0,0
-الكيان العسكري,24,22,6,10,9,7,25,19,36,0,0,0
-حياة كريمة الفيوم,25,47,34,57,49,16,47,49,25,0,0,0
-حياة كريمة المنيا,23,16,9,11,9,7,17,10,12,0,0,0
-حياة كريمة صدفا,0,0,0,0,0,0,0,11,3,0,0,0
-السويس,0,0,0,0,0,1,3,2,1,0,0,0
-حياة كريمة أسوان,12,3,0,1,8,10,10,20,1,0,0,0
-ابوكبير,0,0,0,0,0,18,24,21,15,0,0,0
-حياة كريمة مطوبس,9,8,7,0,0,0,7,10,12,0,0,0
-التوسعات الشرقية,0,0,0,0,0,8,12,1,8,0,0,0
-دهشور,104,85,73,116,98,32,39,51,20,0,0,0
-سانت كاترين,3,1,4,4,10,17,13,1,6,0,0,0
+التحكم الاقليمي,55,16,16,18,8,1,8,19,30,25,0,0
+الحي الحكومي,2,1,0,2,0,2,0,20,19,5,0,0
+الحي الدبلوماسي,110,93,22,18,22,66,199,239,226,215,0,0
+العلمين,73,50,11,15,7,11,9,10,7,5,0,0
+الفردوس,11,11,4,25,5,30,12,106,33,25,0,0
+الكيان العسكري,24,22,6,10,9,7,25,19,36,32,0,0
+حياة كريمة الفيوم,25,47,34,57,49,16,47,49,25,42,0,0
+حياة كريمة المنيا,23,16,9,11,9,7,17,10,12,21,0,0
+حياة كريمة صدفا,0,0,0,0,0,0,0,11,3,22,0,0
+السويس,0,0,0,0,0,1,3,2,1,11,0,0
+حياة كريمة أسوان,12,3,0,1,8,10,10,20,1,4,0,0
+ابوكبير,0,0,0,0,0,18,24,21,15,36,0,0
+حياة كريمة مطوبس,9,8,7,0,0,0,7,10,12,3,0,0
+التوسعات الشرقية,0,0,0,0,0,8,12,1,8,11,0,0
+دهشور,104,85,73,116,98,32,39,51,20,15,0,0
+سانت كاترين,3,1,4,4,10,17,13,1,6,8,0,0
 ميناء الدخيلة,17,0,0,0,5,0,0,0,0,0,0,0
-سوهاج,38,37,45,54,32,32,28,25,16,0,0,0
-مصنع البلاط,66,51,36,26,1,81,50,23,81,0,0,0
-أبو قير,18,32,9,69,59,33,73,61,86,0,0,0
+سوهاج,38,37,45,54,32,32,28,25,16,14,0,0
+مصنع البلاط,66,51,36,26,1,81,50,23,81,54,0,0
+أبو قير,18,32,9,69,59,33,73,61,86,39,0,0
 العبور,27,29,15,3,0,2,0,0,0,0,0,0
-العاشر من رمضان,38,25,49,59,15,6,9,27,41,0,0,0
-العاشر من رمضان الجديد,0,0,0,0,4,30,44,41,2,0,0,0
-حياة كريمة منفلوط,0,0,0,0,0,0,0,0,4,0,0,0
+العاشر من رمضان,38,25,49,59,15,6,9,27,41,33,0,0
+العاشر من رمضان الجديد,0,0,0,0,4,30,44,41,2,36,0,0
+حياة كريمة منفلوط,0,0,0,0,0,0,0,0,4,11,0,0
 `,
     parties: `
 Column1,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec
-المقاول,415,333,232,319,214,281,436,519,484,0,0,0
-المخازن,45,25,19,29,22,32,35,37,30,0,0,0
-قسم الجودة,24,21,15,48,36,20,32,40,24,0,0,0
-قسم المساحة,24,27,15,21,11,19,39,53,45,0,0,0
-قسم تنفيذ الكهرباء,120,95,44,52,44,55,74,94,79,0,0,0
-قسم المدني,27,26,15,19,14,3,13,23,22,0,0,0
+المقاول,415,333,232,319,214,281,436,519,484,390,0,0
+المخازن,45,25,19,29,22,32,35,37,30,38,0,0
+قسم الجودة,24,21,15,48,36,20,32,40,24,43,0,0
+قسم المساحة,24,27,15,21,11,19,39,53,45,32,0,0
+قسم تنفيذ الكهرباء,120,95,44,52,44,55,74,94,79,126,0,0
+قسم المدني,27,26,15,19,14,3,13,23,22,38,0,0
 `,
     delays: `
 Category,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec
-Delays,528,460,300,355,329,404,609,746,584,0,0,0
-On Time,127,67,40,33,12,6,20,20,100,0,0,0
+Delays,528,460,300,355,329,404,609,746,584,644,0,0
+On Time,127,67,40,33,12,6,20,20,100,23,0,0
 `,
     shifts: `
 Category,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec
-DAY,598,502,294,463,325,317,578,734,613,0,0,0
-NIGHT,57,25,46,25,16,93,51,32,71,0,0,0
+DAY,598,502,294,463,325,317,578,734,613,636,0,0
+NIGHT,57,25,46,25,16,93,51,32,71,31,0,0
 `,
     compliance: `
 Category,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec
-Compliance,0.19,0.13,0.12,0.07,0.04,0,01,0.03,0.15,0,0,0
+Compliance,0.19,0.13,0.12,0.07,0.04,0,01,0.03,0.15,0.03,0,0
 `,
     performance: `
 Month,HSE_Observation
@@ -178,7 +178,7 @@ Jun,165
 Jul,168
 Aug,211
 Sep,182
-Oct,0
+Oct,245
 Nov,0
 Dec,0
 `,
@@ -193,7 +193,7 @@ Jun,51408,47936,0,0,0,20,9
 Jul,49492,54688,0,0,0,2,1
 Aug,61692,43440,0,0,0,1,0
 Sep,47976,65636,0,0,0,11,14
-Oct,0,0,0,0,0,0,0
+Oct,54012,62888,0,0,0,1,0
 Nov,0,0,0,0,0,0,0
 Dec,0,0,0,0,0,0,0
 `,
@@ -208,7 +208,7 @@ Jun,558,934
 Jul,551,756
 Aug,604,1040
 Sep,592,1046
-Oct,0,0
+Oct,584,851
 Nov,0,0
 Dec,0,0
 `,
@@ -223,7 +223,7 @@ Jun,236
 Jul,256
 Aug,259
 Sep,248
-Oct,0
+Oct,189
 Nov,0
 Dec,0
 `
@@ -626,6 +626,62 @@ const REPORT_DATA_2026 = {
         ],
         savedPapers: 570
     },
+    "Oct": {
+        projects: 22,
+        ptw: 667,
+        safeHours: "116,900",
+        manpower: [
+            { entity: "Sewedy", mp: 367, mh: 54012 },
+            { entity: "SC", mp: 217, mh: 6288 },
+            { entity: "Total", mp: 584, mh: 116900 }
+        ],
+        training: {
+            sewedy: { train: 296, ind: 37 },
+            sc: { train: 329, ind: 189 },
+            total: { train: 625, ind: 226 }
+        },
+        // تقسيم Drills و Campaigns إلى كائنات
+        drills: { sewedy: 0, sc: 0, total: 0 },
+        campaigns: { sewedy: 1, sc: 0, total: 0 },
+        incidents: [
+            { entity: "Sewedy", fat: 0, lti: 0, mtc: 0, first: 0, env: 0, prop: 0, near: 0 },
+            { entity: "SC", fat: 0, lti: 0, mtc: 0, first: 0, env: 0, prop: 0, near: 0 },
+            { entity: "Total", fat: 0, lti: 0, mtc: 0, first: 0, env: 0, prop: 0, near: 0 }
+        ],
+        observations: [
+            { entity: "Sewedy", act: 12, cond: 100, env: 9, pos: 17 },
+            { entity: "SC", act: 31, cond: 75, env: 1, pos: 0 },
+            { entity: "Total", act: 43, cond: 175, env: 10, pos: 17 }
+        ],
+        inspections: [
+            { entity: "Sewedy", haz: 28, obs: 245, tour: 9, accom: 5, walk: 19, equip: 74, int: 2, ext: 0 }
+        ],
+        missed: [
+            "Hazard Reporting targets not met",
+            "Monthly Site Tours frequency low",
+            "Weekly Walkdowns missed in some areas"
+        ],
+        positive_highlights: [
+            "Modern and approved safety awareness posters and warning signs were installed across site work areas.",
+            "A dedicated first-aid station equipped with a fully stocked medical kit and an emergency stretcher was established on-site.",
+            "A dedicated daily training and induction zone was set up to brief workers on PTW procedures, manual handling, and Life-Saving Rules.",
+            "A certified third-party Environmental Impact Assessment (EIA) and environmental monitoring measurements report were completed.",
+            "A structured HSE documentation filing system with a detailed cabinet index sheet was implemented for rapid record retrieval.",
+            "Personal emergency contact cards containing critical instructions and phone numbers were distributed to all site personnel.",
+            "HSE Induction training sessions were actively led and delivered by both the Project Manager and the Site Manager.",
+            "Specialized field training on ergonomics and pre-shift stretching exercises was conducted to prevent musculoskeletal injuries.",
+            "Hazardous waste was effectively managed through documented transfer and disposal procedures to the Engineering Factory.",
+            "An easily accessible Emergency Eye Wash Station was installed adjacent to the chemical storage and handling area.",
+            "Emergency snakebite antivenom was coordinated with the local hospital alongside random drinking water quality testing across site caravans.",
+            "Dedicated pedestrian walkways were clearly demarcated and separated from vehicle movement routes and entry/exit points.",
+            "The Emergency Assembly Point was marked with footprint stencils to organize queuing and accelerate headcounts during evacuations.",
+            "Disposable toilet seat covers were provided inside site sanitary facilities to maintain high hygiene and welfare standards.",
+            "Electrical distribution panels were equipped with thermal-activated direct auto-extinguishing modules for instant fire suppression.",
+            "Warehouse logistics were optimized with clearly defined, unobstructed walkways separating personnel from material handling equipment.",
+            "A windsock indicator was installed on-site to monitor wind speed and direction during lifting and outdoor operations."
+        ],
+        savedPapers: 570
+    },
 };
 
 // =================================================================
@@ -1017,9 +1073,9 @@ function updateDashboard(selectedMonth) {
             });
         }
 
-        if (selectedMonth === 'Sep' && currentYear === '2026') {
+        if (selectedMonth === 'Oct' && currentYear === '2026') {
             hoursLabel.text("OVERALL SAFE HOURS");
-            animateValue("kpi-total-hours", 4993173); // الرقم الثابت للواجهة
+            animateValue("kpi-total-hours", 5110073); // الرقم الثابت للواجهة
 
             totalSavedPapers = 0;
             ALL_MONTHS.forEach(m => {
@@ -1556,7 +1612,7 @@ function setupDashboard() {
         .attr("value", d => d).text(d => monthMapping[d]);
 
     const defaultYear = "2026";
-    const defaultMonth = "Sep";
+    const defaultMonth = "Oct";
 
     // تحميل البيانات لأول مرة
     loadYearData(defaultYear);
